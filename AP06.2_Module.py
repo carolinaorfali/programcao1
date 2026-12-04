@@ -53,7 +53,7 @@ pessoa = {'nome': 'João', 'idade': 30, 'cidade': 'Lisboa'}
 #AP06_modules.lista_dicio(pessoa)
 
 # o mesmo resultado pode ser obtido utilizando a importação direta da função
-from AP06_modules.AP06_3_modules import lista_dicio
+from exercises.AP06_modules.AP06_3_modules import lista_dicio
 lista_dicio(dicionario_vazio)
 lista_dicio(pessoa)
 
