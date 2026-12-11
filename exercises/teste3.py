@@ -1,4 +1,4 @@
-from exercises.teste02 import passageiro
+#from exercises.teste02 import passageiro
 
 
 companhias = {"TAP": {"pais": "Portugal", "ativa": True},
@@ -144,4 +144,557 @@ while perfil != "0":
     elif perfil != "0":
         print("Opção inválida.")
 
-print("Programa finalizado.")
+print("Programa finalizado.")##
+
+
+
+# No menu principal, digitar 1.
+
+# OPCAO 1 - CADASTRAR COMPANHIA
+# Codigo: TP
+# Nome: TAP Air Portugal
+# Pais: Portugal
+
+# Repetir o cadastro:
+# Codigo: LA
+# Nome: LATAM Airlines
+# Pais: Brasil
+
+# Testar duplicacao:
+# Tentar cadastrar novamente o codigo TP.
+# Resultado esperado: "Esta companhia ja existe."
+
+# OPCAO 2 - ALTERAR COMPANHIA
+# Codigo: TP
+# Novo nome: TAP Portugal
+# Novo pais: Portugal
+# Resultado esperado: "Companhia alterada com sucesso."
+
+# OPCAO 3 - ATIVAR/DESATIVAR COMPANHIA
+# Codigo: LA
+# Resultado esperado: "Companhia desativada."
+# Repetir com LA.
+# Resultado esperado: "Companhia ativada."
+
+# OPCAO 4 - CADASTRAR AEROPORTO
+# Primeiro aeroporto:
+# Codigo: LIS
+# Cidade: Lisboa
+# Pais: Portugal
+
+# Segundo aeroporto:
+# Codigo: OPO
+# Cidade: Porto
+# Pais: Portugal
+
+# Terceiro aeroporto:
+# Codigo: GRU
+# Cidade: Sao Paulo
+# Pais: Brasil
+
+# Testar duplicacao:
+# Tentar cadastrar novamente o codigo LIS.
+# Resultado esperado: "Este aeroporto ja existe."
+
+# Digitar 0 para voltar ao menu principal.
+
+# No menu principal, digitar 2.
+
+# OPCAO 1 - CADASTRAR VOO
+
+# Primeiro voo:
+# Codigo: V001
+# Companhia: TP
+# Origem: LIS
+# Destino: GRU
+
+# Segundo voo:
+# Codigo: V002
+# Companhia: TP
+# Origem: LIS
+# Destino: OPO
+
+# Terceiro voo:
+# Codigo: V003
+# Companhia: LA
+# Origem: LIS
+# Destino: GRU
+
+# Quarto voo:
+# Codigo: V004
+# Companhia: LA
+# Origem: GRU
+# Destino: LIS
+
+# Testar aeroporto inexistente:
+# Codigo: V005
+# Companhia: TP
+# Origem: XX
+# Destino: GRU
+# Resultado esperado: "Aeroporto de origem inexistente."
+
+# OPCAO 2 - ALTERAR VOO
+# Companhia: TP
+# Voo: V002
+# Nova origem: LIS
+# Novo destino: GRU
+# Resultado esperado: "Voo alterado com sucesso."
+
+# OPCAO 3 - ANULAR VOO
+# Companhia: TP
+# Voo: V002
+# Resultado esperado: "Voo anulado."
+# O voo nao possui reservas, portanto pode ser anulado.
+
+# OPCAO 4 - CONSULTAR RESERVAS
+# Companhia: TP
+# Resultado esperado: "Esta companhia nao possui reservas."
+# Repetir com a companhia LA.
+# Resultado esperado: "Esta companhia nao possui reservas."
+
+# Digitar 0 para voltar ao menu principal.
+
+
+# No menu principal, digitar 3.
+
+# OPCAO 1 - CADASTRAR PASSAGEIRO
+
+# Primeiro passageiro:
+# Codigo: P001
+# Nome: Ana Silva
+
+# Segundo passageiro:
+# Codigo: P002
+# Nome: Bruno Santos
+
+# Testar duplicacao:
+# Tentar cadastrar novamente o codigo P001.
+# Resultado esperado: "Este passageiro ja existe."
+
+# OPCAO 2 - CONSULTAR VOOS
+# Resultado esperado:
+# Apresentar os voos ativos V001, V003 e V004.
+# O voo V002 deve estar anulado e nao deve aparecer.
+
+# OPCAO 3 - COMPARAR VOOS
+# Origem: LIS
+# Destino: GRU
+# Resultado esperado:
+# Apresentar V001 da companhia TP.
+# Apresentar V003 da companhia LA.
+# Os dois voos possuem a mesma rota.
+
+# OPCAO 4 - FAZER RESERVA
+
+# Primeira reserva:
+# Codigo: R001
+# Passageiro: P001
+# Voo: V001
+
+# Segunda reserva:
+# Codigo: R002
+# Passageiro: P001
+# Voo: V003
+
+# Terceira reserva:
+# Codigo: R003
+# Passageiro: P002
+# Voo: V001
+
+# Quarta reserva para testar cancelamento:
+# Codigo: R004
+# Passageiro: P002
+# Voo: V004
+
+# Resultado esperado:
+# Todas as reservas devem ser realizadas com sucesso.
+
+# OPCAO 5 - ALTERAR RESERVA
+# Passageiro: P001
+# Reserva: R002
+# Novo voo: V004
+# Resultado esperado: "Reserva alterada com sucesso."
+
+# Voltar a alterar a mesma reserva:
+# Passageiro: P001
+# Reserva: R002
+# Novo voo: V003
+# Resultado esperado: "Reserva alterada com sucesso."
+# Assim, mantemos a rota e as reservas originais para os testes seguintes.
+
+# OPCAO 6 - ANULAR RESERVA
+# Passageiro: P002
+# Reserva: R004
+# Resultado esperado: "Reserva anulada com sucesso."
+
+# Voltar ao menu principal e digitar 2.
+
+# OPCAO 4 - CONSULTAR RESERVAS
+
+# Consultar a companhia TP.
+# Resultado esperado:
+# R001 - Passageiro P001 - Voo V001
+# R003 - Passageiro P002 - Voo V001
+
+# Consultar a companhia LA.
+# Resultado esperado:
+# R002 - Passageiro P001 - Voo V003
+
+
+# OPCAO 3 - ANULAR VOO
+
+# Companhia: TP
+# Voo: V001
+# Resultado esperado:
+# "Nao e possivel anular: o voo possui reservas."
+
+# O voo nao deve ser anulado porque possui reservas.
+
+#fim
+
+# Voltar ao menu principal.
+# Digitar 0 para sair.
+# Resultado esperado: "Programa encerrado."
+
+
+
+
+
+#verificacao 2 parte 
+
+# Teste 2
+
+# TESTE 1 - CADASTRAR OS DADOS PARA TESTAR A PERSISTENCIA
+
+# Executar o arquivo ex08.py.
+# Se os dados do Teste 1 ja estiverem guardados,
+# nao e necessario cadastrar novamente.
+
+# No menu principal, digitar 1.
+
+# OPCAO 1 - CADASTRAR COMPANHIA
+
+# Primeira companhia:
+# Codigo: TP
+# Nome: TAP Portugal
+# Pais: Portugal
+
+# Segunda companhia:
+# Codigo: LA
+# Nome: LATAM Airlines
+# Pais: Brasil
+
+# OPCAO 4 - CADASTRAR AEROPORTO
+
+# Primeiro aeroporto:
+# Codigo: LIS
+# Cidade: Lisboa
+# Pais: Portugal
+
+# Segundo aeroporto:
+# Codigo: OPO
+# Cidade: Porto
+# Pais: Portugal
+
+# Terceiro aeroporto:
+# Codigo: GRU
+# Cidade: Sao Paulo
+# Pais: Brasil
+
+# Digitar 0 para voltar ao menu principal.
+
+# No menu principal, digitar 2.
+
+# OPCAO 1 - CADASTRAR VOO
+
+# Primeiro voo:
+# Codigo: V001
+# Companhia: TP
+# Origem: LIS
+# Destino: GRU
+
+# Segundo voo:
+# Codigo: V002
+# Companhia: TP
+# Origem: LIS
+# Destino: OPO
+
+# Terceiro voo:
+# Codigo: V003
+# Companhia: LA
+# Origem: LIS
+# Destino: GRU
+
+# Quarto voo:
+# Codigo: V004
+# Companhia: LA
+# Origem: GRU
+# Destino: LIS
+
+# Digitar 0 para voltar ao menu principal.
+
+# No menu principal, digitar 3.
+
+# OPCAO 1 - CADASTRAR PASSAGEIRO
+
+# Primeiro passageiro:
+# Codigo: P001
+# Nome: Ana Silva
+
+# Segundo passageiro:
+# Codigo: P002
+# Nome: Bruno Santos
+
+# OPCAO 4 - FAZER RESERVA
+
+# Primeira reserva:
+# Codigo: R001
+# Passageiro: P001
+# Voo: V001
+
+# Segunda reserva:
+# Codigo: R002
+# Passageiro: P001
+# Voo: V003
+
+# Terceira reserva:
+# Codigo: R003
+# Passageiro: P002
+# Voo: V001
+
+# Digitar 0 para voltar ao menu principal.
+
+
+# TESTE 2 - GUARDAR OS DADOS AO ENCERRAR
+
+# No menu principal, digitar 0.
+
+# Resultado esperado:
+# "Programa encerrado."
+
+# Verificar a existencia da pasta dados.
+# Abrir o arquivo reservas.json dentro da pasta dados.
+
+# Resultado esperado:
+# O arquivo deve conter as cinco listas:
+# companhias
+# aeroportos
+# voos
+# passageiros
+# reservas
+
+# Verificar se foram guardados:
+# 2 companhias.
+# 3 aeroportos.
+# 4 voos.
+# 2 passageiros.
+# 3 reservas.
+
+
+# TESTE 3 - RECUPERAR OS DADOS
+
+# Executar novamente o arquivo ex08.py.
+
+# No menu principal, digitar 3.
+
+# OPCAO 2 - CONSULTAR VOOS
+
+# Resultado esperado:
+# Apresentar os voos V001, V002, V003 e V004.
+# Se V002 ja foi anulado no Teste 1, nao deve aparecer.
+# Os voos devem estar disponiveis sem novo cadastro.
+
+# OPCAO 3 - COMPARAR VOOS
+
+# Origem: LIS
+# Destino: GRU
+
+# Resultado esperado:
+# Apresentar V001 da companhia TP.
+# Apresentar V003 da companhia LA.
+
+# Digitar 0 para voltar ao menu principal.
+
+# No menu principal, digitar 2.
+
+# OPCAO 4 - CONSULTAR RESERVAS
+
+# Companhia: TP
+
+# Resultado esperado:
+# R001 - Passageiro P001 - Voo V001
+# R003 - Passageiro P002 - Voo V001
+
+# Repetir com a companhia LA.
+
+# Resultado esperado:
+# R002 - Passageiro P001 - Voo V003
+
+# Digitar 0 para voltar ao menu principal.
+
+
+# TESTE 4 - GUARDAR ALTERACOES NOS DADOS
+
+# No menu principal, digitar 1.
+
+# OPCAO 2 - ALTERAR COMPANHIA
+
+# Codigo: TP
+# Novo nome: TAP Air Portugal
+# Novo pais: Portugal
+
+# Resultado esperado:
+# "Companhia alterada com sucesso."
+
+# OPCAO 3 - ATIVAR/DESATIVAR COMPANHIA
+
+# Codigo: LA
+
+# Resultado esperado:
+# "Companhia desativada."
+
+# Digitar 0 para voltar ao menu principal.
+
+# No menu principal, digitar 2.
+
+# OPCAO 3 - ANULAR VOO
+
+# Companhia: TP
+# Voo: V002
+
+# Resultado esperado:
+# "Voo anulado."
+
+# Digitar 0 para voltar ao menu principal.
+
+# No menu principal, digitar 3.
+
+# OPCAO 5 - ALTERAR RESERVA
+
+# Passageiro: P001
+# Reserva: R002
+# Novo voo: V004
+
+# Resultado esperado:
+# "Reserva alterada com sucesso."
+
+# OPCAO 6 - ANULAR RESERVA
+
+# Passageiro: P002
+# Reserva: R003
+
+# Resultado esperado:
+# "Reserva anulada com sucesso."
+
+# Digitar 0 para voltar ao menu principal.
+# Digitar 0 para sair.
+
+# Abrir o arquivo dados/reservas.json.
+
+# Resultado esperado:
+# A companhia TP deve ter o nome TAP Air Portugal.
+# A companhia LA deve ter ativa igual a false.
+# O voo V002 deve ter o estado Anulado.
+# A reserva R002 deve estar associada ao voo V004.
+# A reserva R003 nao deve existir no arquivo.
+
+
+# TESTE 5 - RECUPERAR OS DADOS ALTERADOS
+
+# Executar novamente o arquivo ex08.py.
+
+# No menu principal, digitar 1.
+
+# OPCAO 3 - ATIVAR/DESATIVAR COMPANHIA
+
+# Codigo: LA
+
+# Resultado esperado:
+# "Companhia ativada."
+# A companhia estava desativada na utilizacao anterior.
+
+# Digitar 0 para voltar ao menu principal.
+
+# No menu principal, digitar 3.
+
+# OPCAO 2 - CONSULTAR VOOS
+
+# Resultado esperado:
+# Apresentar os voos V001, V003 e V004.
+# O voo V002 nao deve aparecer.
+
+# Digitar 0 para voltar ao menu principal.
+
+# No menu principal, digitar 2.
+
+# OPCAO 4 - CONSULTAR RESERVAS
+
+# Companhia: TP
+
+# Resultado esperado:
+# R001 - Passageiro P001 - Voo V001
+# A reserva R003 nao deve aparecer.
+
+# Repetir com a companhia LA.
+
+# Resultado esperado:
+# R002 - Passageiro P001 - Voo V004
+
+# Digitar 0 para voltar ao menu principal.
+# Digitar 0 para sair.
+
+
+# TESTE 6 - TRATAMENTO DE ERRO NA LEITURA
+
+# Com o programa encerrado, fazer uma copia do arquivo
+# dados/reservas.json para nao perder os dados.
+
+# Abrir o arquivo reservas.json.
+# Apagar temporariamente o seu conteudo.
+# Guardar o arquivo vazio.
+
+# Executar o arquivo ex08.py.
+
+# Resultado esperado:
+# Apresentar uma mensagem iniciada por:
+# "Erro ao carregar os dados:"
+# O programa nao deve apresentar o menu principal.
+
+# Restaurar o arquivo reservas.json com os dados originais.
+# Executar novamente o programa.
+
+# Resultado esperado:
+# O programa deve iniciar normalmente.
+
+# Digitar 0 para sair.
+
+
+# TESTE 7 - TRATAMENTO DE ERRO NA ESCRITA
+
+# Com o programa encerrado, alterar temporariamente
+# o nome da pasta dados para dados_backup.
+
+# Criar um arquivo com o nome dados no diretorio
+# de trabalho, no lugar da pasta.
+
+# Executar o arquivo ex08.py.
+
+# No menu principal, digitar 0.
+
+# Resultado esperado:
+# Apresentar uma mensagem iniciada por:
+# "Erro ao guardar os dados:"
+# Apresentar "Programa encerrado."
+# O programa nao deve apresentar um erro sem tratamento.
+
+# Apagar o arquivo temporario com o nome dados.
+# Alterar o nome da pasta dados_backup para dados.
+
+# Executar novamente o programa.
+
+# Resultado esperado:
+# Os dados originais devem ser recuperados normalmente.
+
+# Digitar 0 para sair.
+
+

@@ -1,0 +1,486 @@
+# SISTEMA DE RESERVAS DE VIAGENS DE AVIAO PARTE 1 
+
+# LISTAS que vao armazenar os dados 
+companhias = []  
+aeroportos = [] 
+voos = [] 
+passageiros = [] 
+reservas = []  
+
+# FUNCOES DE APOIO
+# usando o def que define uma funcao que pode ser chamada em diferentes partes do programa
+#nosso menu tera muitas funcoes entao crio o ler opcoes para acessar os outros menus 
+def ler_opcao(mensagem):  
+    try:  
+        return int(input(mensagem))  
+    except ValueError: 
+        print("Digite uma opcao numerica.")  
+        return -1  
+    #vamos receber a opcao escolhid pelo usuario que vai ser transformada em numero inteiro 
+    #que devolve ao menun , mas se o a resposta nao for numero o try e o except nao deixa seguir e 
+    #e retorna o -1 para indicar uma opcao invalida
+
+def procurar(lista, chave, valor): 
+    for elemento in lista: 
+        if elemento[chave] == valor: 
+            return elemento  
+    return None  
+#essa funcao vai procurar um registro dentro da lista, usando a chave e o valor como referencia 
+#se percorrer a lista inteira e não encontrarreturn None indica que o registro não existe
+
+
+def voltar(): 
+    input("\nPressione ENTER para continuar...")  
+    #aguarda que o utilizador pressione enter 
+
+# GESTAO DA APLICACAO
+
+#definindo a funcao responsavel pelo cadastro de companhias
+def cadastrar_companhia():  
+    codigo = input("Codigo da companhia: ").strip() 
+     #recebe o codigo e retira espacos no inicio e no fim com o strip 
+     
+    if procurar(companhias, "codigo", codigo) != None:  # verifica se ja existe uma companhia com esse codigo
+        print("Esta companhia ja existe.")  
+        return  #encerra a funcao para evitar um cadastro repetido
+
+    nome = input("Nome: ").strip() 
+    pais = input("Pais: ").strip()  
+
+    if nome == "" or pais == "" or codigo == "":  #se o nome ou o pais for == ou seja diferente de vazio responde :
+        print("Todos os campos sao obrigatorios.") 
+        return  
+
+    # DICIONARIO das companhias vai organiza os dados da utilizando chaves e valores
+    companhia = {  
+        "codigo": codigo,  #registra i codigo da companhia 
+        "nome": nome, 
+        "pais": pais, 
+        "ativa": True  
+    }  
+    companhias.append(companhia)  #acrescenta o dicionario a lista de companhia
+    print("Companhia cadastrada com sucesso.")  #coonfirma pro ultilizador que o cadastro foi realizado
+
+
+def alterar_companhia():  #inicia a funcao de alteracao das companhias 
+    codigo = input("Codigo da companhia: ").strip() 
+    companhia = procurar(companhias, "codigo", codigo)  #procura a companhia pelo codigo que o ultilizador adicionou 
+
+    if companhia == None:  #vverifica se a funcao de procura nao encontrou a companhia
+        print("Companhia nao encontrada.")
+        return 
+
+    nome = input("Novo nome: ").strip() 
+    pais = input("Novo pais: ").strip()  #recebe o novo pais e nome da companhia
+
+    if nome != "":  #  sefoi digitado um novo nome
+        companhia["nome"] = nome  
+
+    if pais != "":  #verifica se foi digitado um novo pais
+        companhia["pais"] = pais  
+
+    print("companhia alterada com sucesso")  #confirma a alteracao dos dados
+
+
+# essa def vai definir a funcao que ativa ou desativa uma companhia
+def alterar_estado_companhia():  
+    codigo = input("Codigo da companhia: ").strip()  #recebe o codigo da companhia
+    companhia = procurar(companhias, "codigo", codigo)  
+
+    if companhia == None:  #verifica se a companhia nao foi encontrada.
+        print("Companhia nao encontrada")  #apresenta uma mensagem de erro
+        return 
+
+    if companhia["ativa"] == True:  # Verifica se a companhia esta atualmente ativa
+        companhia["ativa"] = False  # altera o estado da companhia para inativa
+        print("companhia desativada") 
+    else:  
+        companhia["ativa"] = True  
+        print("Companhia ativada")  
+
+
+
+def cadastrar_aeroporto(): 
+    codigo = input("Codigo do aeroporto: ").strip() 
+
+    if procurar(aeroportos, "codigo", codigo) != None:  # Verifica se o aeroporto ja esta cadastrado para nao ter codigo repetido
+        print("Este aeroporto ja existe")  
+        return 
+
+    cidade = input("Cidade: ").strip()  
+    pais = input("Pais: ").strip() 
+
+    if codigo == "" or cidade == "" or pais == "":  #Verifica se algum dos campos esta vazio
+        print("todos os campos sao obrigatorios")  
+        return  
+
+    aeroporto = {  # Criar um dicionario para guardar os dados do aeroporto
+        "codigo": codigo,  
+        "cidade": cidade, 
+        "pais": pais}  
+
+    aeroportos.append(aeroporto)  # Acrescenta o aeroporto a lista de aeroportos
+    print("aeroporto cadastrado com sucesso") 
+
+
+def menu_gestao(): 
+    opcao = -1  
+
+    while opcao != 0:  #repete o menu enquanto o utilizador nao escolher zero
+        print("GESTAO DA APLICACAO")  
+        print("1 cadastrar companhia") 
+        print("2 alterar companhia") 
+        print("3 ativar/desativar companhia") 
+        print("4 cadastrar aeroporto")  
+        print("0 voltar")
+
+        opcao = ler_opcao("Opcao: ")  #recebe a opcao escolhida pelo utilizador e registra na variavel opcao
+
+        if opcao == 1:  
+            cadastrar_companhia()  
+        elif opcao == 2:  
+            alterar_companhia()  
+        elif opcao == 3:  
+            alterar_estado_companhia()  
+        elif opcao == 4:  
+            cadastrar_aeroporto() 
+        elif opcao != 0:  
+            print("Opcao invalida.") 
+
+        if opcao != 0: 
+            voltar()  
+
+# COMPANHIAS DE AVIACAO
+
+def cadastrar_voo(): 
+    codigo = input("Codigo do voo: ").strip()  #recebe o codigo do voo
+
+    if procurar(voos, "codigo", codigo) != None:  #verifica se o codigo ja esta utilizado
+        print("Este voo ja existe")  
+        return  
+
+    codigo_companhia = input("Codigo da companhia: ").strip()  #recebe o codigo da companhia responsavel
+    companhia = procurar(companhias, "codigo", codigo_companhia)  
+
+    if companhia == None or companhia["ativa"] == False:  #verifica se a companhia nao existe ou esta inativa
+        print("companhia inexistente ou inativa")  
+        return
+
+    origem = input("Origem: ").strip()  #recebe o codigo do aeroporto de origem
+    destino = input("Destino: ").strip()  
+
+    if procurar(aeroportos, "codigo", origem) == None:  #verifica se o aeroporto de origem esta cadastrado.
+        print("aeroporto de origem inexistente")  
+        return 
+
+    if procurar(aeroportos, "codigo", destino) == None:  #verifica se o aeroporto de destino esta cadastrado.
+        print("aeroporto de destino nao existe")  
+        return  
+
+    if origem == destino:  #verifica se a origem e o destino sao iguais
+        print("Origem e destino nao podem ser iguais")  
+        return  
+
+    voo = {  # Cria um dicionario para guardar os dados do voo.
+        "codigo": codigo,  
+        "companhia": codigo_companhia,  
+        "origem": origem,  
+        "destino": destino,  
+        "estado": "Ativo"  
+    }  
+
+    voos.append(voo)  
+    print("Voo registado com sucesso.") 
+
+
+# define a funcao que altera os dados de um voo.
+def alterar_voo():  # Inicia a funcao
+    codigo_companhia = input("Codigo da companhia: ").strip()  
+    codigo_voo = input("Codigo do voo: ").strip()  
+
+    voo = procurar(voos, "codigo", codigo_voo)  # procura o voo na lista
+
+    if voo == None or voo["companhia"] != codigo_companhia:  #verifica se o voo nao existe ou pertence a outra companhia
+        print("voo nao encontrado para esta companhia.")  
+        return  
+
+    origem = input("Nova origem: ").strip()  #recebe o novo aeroporto de origem
+    destino = input("Novo destino: ").strip()  #recebe o novo aeroporto de destino
+
+    if procurar(aeroportos, "codigo", origem) == None: 
+        print("Aeroporto de origem inexistente.") 
+        return  
+
+    if procurar(aeroportos, "codigo", destino) == None:  #verifica se o novo destino existe
+        print("Aeroporto de destino inexistente.") 
+        return  
+
+    if origem == destino:  #verifica se a nova origem e igual ao novo destino
+        print("Origem e destino nao podem ser iguais.") 
+        return 
+
+    voo["origem"] = origem 
+    voo["destino"] = destino  
+
+    print("Voo alterado com sucesso.")  # Confirma a alteracao do voo.
+
+
+#define a funcao que permite anular um voo.
+def anular_voo():  # Inicia 
+    codigo_companhia = input("Codigo da companhia: ").strip()  
+    codigo_voo = input("Codigo do voo: ").strip()  
+
+    voo = procurar(voos, "codigo", codigo_voo)  #procura o voo pelo codigo 
+
+    if voo == None or voo["companhia"] != codigo_companhia:  #verifica se o voo existe e pertence a companhia indicada
+        print("Voo nao encontrado para esta companhia.") 
+        return  #encerra a funcao sem anular o voo
+
+    for reserva in reservas:  
+        if reserva["voo"] == codigo_voo:  
+            print("Nao e possivel anular: o voo possui reservas.") 
+            return  # Encerra a funcao para proteger as reservas existentes
+
+    voo["estado"] = "Anulado"  # Altera o estado do voo para anulado
+    print("Voo anulado") 
+
+
+# funcao para consultar reservas de uma companhia.
+def consultar_reservas_companhia():  # Inicia a consulta das reservas.
+    codigo = input("codigo da companhia: ").strip()  
+    
+    if procurar(companhias, "codigo", codigo) == None:  # Verifica se a companhia existe
+        print("companhia nao encontrada")  
+        return  
+
+    encontrou = False  #cria uma variavel para controlar se alguma reserva foi encontrada
+
+    for reserva in reservas:  
+        voo = procurar(voos, "codigo", reserva["voo"])  
+
+        if voo != None and voo["companhia"] == codigo:  
+            print("\nReserva:", reserva["codigo"]) 
+            print("Passageiro:", reserva["passageiro"])  
+            print("Voo:", reserva["voo"])  
+            encontrou = True 
+
+    if encontrou == False:  # Verifica se nenhuma reserva foi encontrada.
+        print("Esta companhia nao possui reservas.") 
+
+
+# cria o menu das companhias de aviacao.
+def menu_companhias(): 
+    opcao = -1  
+
+    while opcao != 0:  # Mantem o menu ativo enquanto a opcao for diferente de zero.
+        print("\nCOMPANHIAS DE AVIACAO")  #apresenta o titulo do menu
+        print("1 cadastrar voo") 
+        print("2 alterar voo") 
+        print("3 anular voo") 
+        print("4 consultar reservas") 
+        print("0 voltar") 
+
+        opcao = ler_opcao("Opcao: ")  #recebe a opcao escolhida pelo utilizador
+
+        if opcao == 1:  
+            cadastrar_voo()  
+        elif opcao == 2:  
+            alterar_voo() 
+        elif opcao == 3: 
+            anular_voo()  
+        elif opcao == 4: 
+            consultar_reservas_companhia()  
+        elif opcao != 0:  
+            print("Opcao invalida.") 
+
+        if opcao != 0:  # Verifica se o utilizador ainda esta no menu.
+            voltar()  # Aguarda ENTER antes de apresentar novamente as opcoes
+
+# PASSAGEIROS
+
+# define a funcao de cadastro de passageiros
+def cadastrar_passageiro():  # Inicia 
+    codigo = input("Codigo do passageiro: ").strip()  #ecebe o codigo do passageiro
+
+    if procurar(passageiros, "codigo", codigo) != None:  #Verifica se o passageiro ja esta cadastrado.
+        print("Este passageiro ja existe")  
+        return 
+
+    nome = input("Nome: ").strip()  
+
+    if codigo == "" or nome == "":  #Verifica se o codigo ou o nome ficaram vazios
+        print("todos os campos sao obrigatorios")  #informa que os campos precisam ser preenchidos
+        return 
+
+    passageiro = {  #cria um dicionario para guardar os dados do passageiro
+        "codigo": codigo,  
+        "nome": nome  
+    }  
+
+    passageiros.append(passageiro)  # Acrescenta o passageiro a lista
+    print("passageiro cadastrado com sucesso.") 
+
+
+#define a funcao para consultar os voos ativos
+    encontrou = False  # Cria uma variavel para verificar se existe algum voo ativo
+
+    for voo in voos:  # Percorre todos os voos cadastrados
+        if voo["estado"] == "Ativo":  
+            print("\nCodigo:", voo["codigo"]) 
+            print("Companhia:", voo["companhia"])  
+            print("Origem:", voo["origem"]) 
+            print("Destino:", voo["destino"])  
+            print("Estado:", voo["estado"]) 
+            encontrou = True  #
+
+    if encontrou == False:  # Verifica se nao foi encontrado nenhum voo ativo
+        print("Nao existem voos ativos")  # Informa que nao existem voos disponiveis
+
+
+#  define a funcao para comparar voos com a mesma rota
+def comparar_voos():  
+    origem = input("origem: ").strip()  
+    destino = input("destino: ").strip()  
+
+    encontrou = False  #cria uma variavel para controlar se algum voo foi encontrado
+
+    for voo in voos:  # Percorre os voos cadastrados.
+        if voo["origem"] == origem and voo["destino"] == destino and voo["estado"] == "Ativo":  #verifica a mesma rota e o estado ativo
+            print("\nVoo:", voo["codigo"])  #apresenta o codigo do voo encontrado
+            print("companhia:", voo["companhia"])  
+            encontrou = True
+
+    if encontrou == False:  #verifica se nao foi encontrado nenhum voo para a rota
+        print("nao existem voos ativos para esta rota")  
+
+
+#define a funcao que permite fazer uma reserva
+def fazer_reserva():  
+    codigo = input("codigo da reserva: ").strip() 
+
+    if procurar(reservas, "codigo", codigo) != None:  #verifica se o codigo da reserva ja existe
+        print("Esta reserva ja existe.")
+        return 
+
+    codigo_passageiro = input("Codigo do passageiro: ").strip()  
+    passageiro = procurar(passageiros, "codigo", codigo_passageiro) 
+
+    if passageiro == None:  #verifica se o passageiro nao foi encontrado
+        print("passageiro nao encontrado")  
+        return 
+
+    codigo_voo = input("Codigo do voo: ").strip()  #recebe o codigo do voo pretendido
+    voo = procurar(voos, "codigo", codigo_voo)  # Procura o voo na lista
+
+    if voo == None or voo["estado"] != "Ativo":  # Verifica se o voo nao existe ou nao esta ativo
+        print("Voo inexistente ou indisponivel.")  
+        return  
+
+    reserva = {  #cria um dicionario para representar a reserva
+        "codigo": codigo,  
+        "passageiro": codigo_passageiro,  
+        "voo": codigo_voo 
+    } 
+
+    reservas.append(reserva)  #acrescenta a reserva a lista de reservas
+    print("reserva realizada com sucesso") 
+
+
+#define a funcao que permite alterar uma reserva
+def alterar_reserva():  #inicia a funcao de alteracao
+    codigo_passageiro = input("codigo do passageiro: ").strip() 
+    codigo_reserva = input("codigo da reserva: ").strip()  
+
+    reserva = procurar(reservas, "codigo", codigo_reserva)  #procura a reserva pelo codigo
+
+    if reserva == None or reserva["passageiro"] != codigo_passageiro:  #verifica se a reserva existe e pertence ao passageiro
+        print("Reserva nao encontrada para este passageiro.")  
+        return  
+
+    novo_voo = input("codigo do novo voo: ").strip()  # Recebe o codigo do novo voo
+    voo = procurar(voos, "codigo", novo_voo)  
+
+    if voo == None or voo["estado"] != "Ativo":  #verifica se o novo voo existe e esta ativo
+        print("voo inexistente ou indisponivel") 
+        return 
+
+    reserva["voo"] = novo_voo  #substitui o voo antigo pelo novo voo
+    print("reserva alterada com sucesso")  
+
+
+#define a funcao que permite anular uma reserva
+def anular_reserva(): 
+    codigo_passageiro = input("codigo do passageiro: ").strip()  
+    codigo_reserva = input("codigo da reserva: ").strip()  
+
+    reserva = procurar(reservas, "codigo", codigo_reserva)  #procura a reserva na lista
+
+    if reserva == None or reserva["passageiro"] != codigo_passageiro:  #Verifica se a reserva existe e pertence ao passageiro
+        print("reserva nao encontrada para este passageiro")  
+        return 
+
+    reservas.remove(reserva)  # Remove da lista a reserva encontrada
+    print("reserva anulada com sucesso")  #
+
+
+#cria o menu com as operacoes dos passageiros
+def menu_passageiros(): 
+    opcao = -1  
+
+    while opcao != 0:  # Repete o menu enquanto o utilizador nao escolher zero
+        print("\nPASSAGEIROS")  
+        print("1 cadastrar passageiro")
+        print("2 consultar voos")  
+        print("3 comparar voos")
+        print("4 -fazer reserva")
+        print("5 dlterar reserva") 
+        print("6 anular reserva")
+        print("0 voltar") 
+
+        opcao = ler_opcao("Opcao: ")  #recebe a opcao escolhida
+
+        if opcao == 1:  #verifica se foi escolhida a opcao um
+            cadastrar_passageiro()  # Chama a funcao de cadastro de passageiro
+        elif opcao == 2:  
+            consultar_voos() 
+        elif opcao == 3: 
+            comparar_voos()  
+        elif opcao == 4:  
+            fazer_reserva()  
+        elif opcao == 5: 
+            alterar_reserva()  
+        elif opcao == 6:  
+            anular_reserva() 
+        elif opcao != 0:  
+            print("Opcao invalida.")  
+
+        if opcao != 0:  
+            voltar()  
+
+
+# menu PRINCIPAL
+# define a funcao que apresenta os tres perfis do sistema
+def menu_principal():  
+    opcao = -1 
+
+    while opcao != 0:  #mantem o menu principal ativo enquanto nao for escolhida a opcao zero
+        print(" SISTEMA DE RESERVAS DE AVIAO")  
+        print("1 gestao da aplicacao") 
+        print("2 companhias de aviacao") 
+        print("3 oassageiros")  
+        print("0 sair") 
+
+        opcao = ler_opcao("Escolha o seu perfil: ")  #recebe a opcao escolhida pelo utilizador
+
+        if opcao == 1:  
+            menu_gestao()  
+        elif opcao == 2:  
+            menu_companhias()  
+        elif opcao == 3: 
+            menu_passageiros()  
+        elif opcao == 0: 
+            print("Programa encerrado.") 
+        else:  
+            print("Opcao invalida.") 
+
+menu_principal()  

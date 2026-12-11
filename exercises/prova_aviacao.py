@@ -1,4 +1,8 @@
 
+# 3 modificacoes em TP1
+# são adicionadas linhas em TP1 para que o TP2 funcione.
+# total 541 linhas
+
 # SISTEMA DE RESERVAS DE VIAGENS DE AVIAO PARTE 1 
 
 # LISTAS que vao armazenar os dados 
@@ -128,12 +132,12 @@ def menu_gestao():  # Inicia a funcao
     opcao = -1  #define um valor inicial para permitir a entrada no ciclo
 
     while opcao != 0:  #repete o menu enquanto o utilizador nao escolher zero
-        print("\nGESTAO DA APLICACAO")  # Apresenta o titulo do menu e as opcoes
-        print("1 - Cadastrar companhia") 
-        print("2 - Alterar companhia") 
-        print("3 - Ativar/desativar companhia") 
-        print("4 - Cadastrar aeroporto")  
-        print("0 - Voltar")
+        print("GESTAO DA APLICACAO")  # Apresenta o titulo do menu e as opcoes
+        print("1 cadastrar companhia") 
+        print("2 alterar companhia") 
+        print("3 ativar/desativar companhia") 
+        print("4 cadastrar aeroporto")  
+        print("0 volta")
 
         opcao = ler_opcao("Opcao: ")  #recebe a opcao escolhida pelo utilizador e registra na variavel opcao
 
@@ -469,12 +473,12 @@ def menu_principal():  # Inicia a funcao do menu principal.
 
     while opcao != 0:  # Mantem o menu principal ativo enquanto nao for escolhida a opcao zero
         print(" SISTEMA DE RESERVAS DE AVIAO")  
-        print("1 - Gestao da aplicacao") 
-        print("2 - Companhias de aviacao") 
-        print("3 - Passageiros")  
-        print("0 - Sair") 
+        print("1 Gestao da aplicacao") 
+        print("2 Companhias de aviacao") 
+        print("3 Passageiros")  
+        print("0 Sair") 
 
-        opcao = ler_opcao("Escolha o seu perfil: ")  # Recebe a opcao escolhida pelo utilizador.
+        opcao = ler_opcao("Escolha sua opcao: ")  
 
         if opcao == 1:  # Verifica se o utilizador escolheu gestao
             menu_gestao()  # Abre o menu da gestao da aplicacao
